@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimización Nutricional: Trucha Arcoíris 2026</title>
+    <!-- Tipografía externa -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           VARIABLES DE DISEÑO (Paleta Científica / Acuícola)
+           ========================================================================== */
+        :root {
+            --primary: #005F73;   /* Encabezados, íconos activos */
+            --secondary: #0A9396; /* Fondos de tarjeta (hover) */
+            --accent: #94D2BD;    /* Bordes, textos destacados, gráficos */
+            --bg-light: #F8F9FA;
+            --text-dark: #2D3748;
+            --text-light: #FFFFFF;
+            --font-main: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ==========================================================================
+           RESET Y ESTILOS BASE (Mobile First)
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 10px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        header p {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* ==========================================================================
+           CUADRÍCULA DE TARJETAS (Grid Layout)
+           ========================================================================== */
+        .dashboard {
+            display: grid;
+            /* Auto-fit asegura que sea responsivo sin media queries excesivas */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        /* ==========================================================================
+           EFECTOS INTERACTIVOS (#15 Y #39)
+           ========================================================================== */
+        .card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden; /* Vital para el efecto cortina */
+            min-height: 380px;
+            border: 1px solid rgba(0, 95, 115, 0.1);
+            /* Efecto #15 Inicial */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hover de la Tarjeta (Efecto #15) */
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 30px rgba(0, 95, 115, 0.15);
+        }
+
+        /* ESTADO INICIAL (FRENTE) - Muy limpio */
+        .card-front {
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100%;
+            transition: var(--transition);
+        }
+
+        /* Contenedor del Icono SVG */
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Color base de los SVG insertados */
+        .card-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--primary); /* Color principal inicial */
+            transition: var(--transition);
+        }
+
+        /* Algunos iconos usan stroke (bordes) en lugar de fill */
+        .card-icon svg path.stroke-path {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 2.5;
+            transition: var(--transition);
+        }
+
+        .card-title {
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card-desc {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* ESTADO HOVER (REVERSO/CORTINA) - Efecto #39 Sombra Interior */
+        .card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary); /* Color secundario para hover */
+            color: var(--text-light);
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            /* Efecto Cortina Oculta */
+            transform: translateY(101%);
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        /* El hover levanta la cortina */
+        .card:hover .card-back {
+            transform: translateY(0);
+        }
+        
+        .card:hover .card-front {
+            opacity: 0; /* Desvanece el frente */
+        }
+
+        /* ==========================================================================
+           GRÁFICOS ESTADÍSTICOS (CSS/SVG) INTEGRADOS EN LA CORTINA
+           ========================================================================== */
+        .stat-header {
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .chart-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 15px 0;
+        }
+
+        /* SVG Pequeños sobre los gráficos */
+        .chart-icon-overlay {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            z-index: 10;
+            opacity: 0.9;
+        }
+        
+        .chart-icon-overlay svg {
+            width: 100%;
+            height: 100%;
+            fill: #FFFFFF;
+        }
+
+        /* 1. Gráfico Circular (Pie Chart CSS) */
+        .pie-chart {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: conic-gradient(var(--accent) 0% 90%, rgba(255,255,255,0.2) 90% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pie-inner {
+            width: 75px; height: 75px;
+            background: var(--secondary);
+            border-radius: 50%;
+        }
+
+        /* 2. Gráfico de Líneas (SVG Inline) */
+        .line-chart {
+            width: 100%;
+            height: 100px;
+        }
+        .line-path {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 4;
+            stroke-linecap: round;
+        }
+
+        /* 3. Gráfico de Barras */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 20px;
+            height: 110px;
+            width: 100%;
+        }
+        .bar {
+            width: 45px;
+            background: var(--accent);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .bar::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -25px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+
+        /* 4. Histograma */
+        .histogram {
+            display: flex;
+            align-items: flex-end;
+            height: 90px;
+            width: 100%;
+        }
+        .hist-bar {
+            flex: 1;
+            background: var(--accent);
+            margin: 0 1px;
+            opacity: 0.8;
+            border-radius: 2px 2px 0 0;
+        }
+
+        /* 5. Boxplot (CSS layout) */
+        .boxplot {
+            width: 100%;
+            height: 60px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .box-line { width: 100%; height: 2px; background: rgba(255,255,255,0.5); position: absolute; }
+        .box-body {
+            width: 60%; height: 40px; background: rgba(148, 210, 189, 0.3); border: 2px solid var(--accent);
+            position: absolute; left: 20%; display: flex; align-items: center;
+        }
+        .box-median { width: 2px; height: 100%; background: var(--accent); position: absolute; left: 40%; }
+
+        /* ==========================================================================
+           PIE DE PÁGINA
+           ========================================================================== */
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.85rem;
+            color: #718096;
+            border-top: 1px solid #E2E8F0;
+        }
+        footer strong { color: var(--primary); }
+
+        @media (max-width: 600px) {
+            .dashboard { gap: 20px; }
+            .card { min-height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Eficiencia Acuícola: Trucha Arcoíris</h1>
+        <p>Optimización Integral del Manejo Nutricional y Productivo (2026)</p>
+    </header>
+
+    <main class="dashboard">
+        
+        <!-- TARJETA 1: PILAR NUTRICIONAL -->
+        <article class="card">
+            <div class="card-front">
+                <div class="card-icon">
+                    <!-- SVG 4: Gota de agua gruesa (Nutrición/Digestibilidad) -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50,10 C50,10 85,45 85,65 C85,84.33 69.33,100 50,100 C30.67,100 15,84.33 15,65 C15,45 50,10 50,10 Z M50,22 C37.5,35 25,50 25,65 C25,78.8 36.2,90 50,90 C63.8,90 75,78.8 75,65 C75,50 62.5,35 50,22 Z M65,65 C65,73.28 58.28,80 50,80 C48.4,80 46.88,79.74 45.47,79.28 C48.16,76.5 50,72.63 50,68.33 C50,62.1 46.12,56.76 40.58,54.74 C43.27,52.41 46.52,51 50,51 C58.28,51 65,57.28 65,65 Z"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Pilar Nutricional</h2>
+                <p class="card-desc">Calidad de proteína y digestibilidad en etapa de alevinaje.</p>
+            </div>
+            <div class="card-back">
+                <div class="stat-header">
+                    <div class="stat-value">>90%</div>
+                    <p>Digestibilidad Requerida</p>
+                </div>
+                <div class="chart-container">
+                    <div class="pie-chart">
+                        <div class="pie-inner"></div>
+                    </div>
+                    <div class="chart-icon-overlay">
+                        <!-- SVG 1: Pez simple en el centro del pie chart -->
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M90,40 L70,50 L90,60 L90,40 Z M75,50 C75,30 40,25 15,45 C5,53 10,60 20,65 C40,75 75,70 75,50 Z M25,48 A3,3 0 1,1 25,54 A3,3 0 1,1 25,48 Z M35,55 L55,55 L50,60 L35,60 Z"/>
+                        </svg>
+                    </div>
+                </div>
+                <p style="font-size: 0.85rem; text-align: center;">Garantiza máxima absorción, reduciendo desperdicio orgánico y mortalidad temprana.</p>
+            </div>
+        </article>
+
+        <!-- TARJETA 2: FACTOR AMBIENTAL -->
+        <article class="card">
+            <div class="card-front">
+                <div class="card-icon">
+                    <!-- SVG 2: Termómetro con gotas -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Termómetro cuerpo -->
+                        <path d="M40,70 A15,15 0 1,0 60,70 L60,20 A10,10 0 1,0 40,20 Z" class="stroke-path"/>
+                        <circle cx="50" cy="73" r="6"/>
+                        <rect x="48" y="30" width="4" height="40" rx="2"/>
+                        <!-- Marcas -->
+                        <line x1="40" y1="35" x2="45" y2="35" class="stroke-path" style="stroke-width:1.5"/>
+                        <line x1="40" y1="45" x2="45" y2="45" class="stroke-path" style="stroke-width:1.5"/>
+                        <line x1="40" y1="55" x2="45" y2="55" class="stroke-path" style="stroke-width:1.5"/>
+                        <!-- Gotas laterales -->
+                        <path d="M25,50 C25,50 32,58 32,63 A7,7 0 1,1 18,63 C18,58 25,50 25,50 Z" class="stroke-path" style="stroke-width:1.5"/>
+                        <path d="M75,30 C75,30 82,38 82,43 A7,7 0 1,1 68,43 C68,38 75,30 75,30 Z" class="stroke-path" style="stroke-width:1.5"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Factor Ambiental</h2>
+                <p class="card-desc">Control térmico para máxima eficiencia metabólica.</p>
+            </div>
+            <div class="card-back">
+                <div class="stat-header">
+                    <div class="stat-value">15°C</div>
+                    <p>Temperatura Óptima</p>
+                </div>
+                <div class="chart-container">
+                    <svg class="line-chart" viewBox="0 0 200 100">
+                        <path class="line-path" d="M 10 90 Q 50 90, 80 50 T 100 20 T 120 50 T 190 90" />
+                        <circle cx="100" cy="20" r="5" fill="#94D2BD" />
+                    </svg>
+                    <div class="chart-icon-overlay" style="top: 0px; width: 25px; height: 25px;">
+                        <!-- SVG 8: Check en caja -->
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="20" width="80" height="60" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+                            <path d="M30,50 L45,65 L70,35" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="square"/>
+                        </svg>
+                    </div>
+                </div>
+                <p style="font-size: 0.85rem; text-align: center;">A >18°C hay estrés térmico. A &lt;10°C el metabolismo se aletarga (riesgo de pudrición).</p>
+            </div>
+        </article>
+
+        <!-- TARJETA 3: EFICIENCIA PRODUCTIVA (ICA) -->
+        <article class="card">
+            <div class="card-front">
+                <div class="card-icon">
+                    <!-- SVG 3: Balanza Clásica -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Brazo horizontal -->
+                        <path d="M20,40 Q50,45 80,40 L80,45 Q50,48 20,45 Z" />
+                        <!-- Eje central -->
+                        <path d="M47,35 L53,35 L50,45 Z" />
+                        <!-- Platos -->
+                        <path d="M20,45 L10,65 L30,65 Z" class="stroke-path" style="stroke-width:1.5"/>
+                        <path d="M10,65 Q20,75 30,65 Z"/>
+                        <path d="M80,45 L70,65 L90,65 Z" class="stroke-path" style="stroke-width:1.5"/>
+                        <path d="M70,65 Q80,75 90,65 Z"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Eficiencia (ICA)</h2>
+                <p class="card-desc">Índice de Conversión Alimenticia y rentabilidad.</p>
+            </div>
+            <div class="card-back">
+                <div class="stat-header">
+                    <div class="stat-value">1 : 1.1</div>
+                    <p>Ratio Extruido / Masa Corporal</p>
+                </div>
+                <div class="chart-container">
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 85%;" data-label="Alimento">
+                            <!-- SVG 9: Manos Corazón (Cuidado/Alimento) insertado en barra -->
+                            <div style="width:25px; margin-top:10px;">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="fill:#FFFFFF;">
+                                    <path d="M50,85 L35,70 A15,15 0 0,1 35,45 L50,60 L65,45 A15,15 0 0,1 65,70 Z" class="stroke-path" style="stroke:#FFFFFF; stroke-width:4"/>
+                                    <path d="M40,65 L30,75 M45,60 L35,70 M55,50 L45,60" class="stroke-path" style="stroke:#FFFFFF; stroke-width:3"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="bar" style="height: 100%; background: #fff;" data-label="Trucha">
+                            <!-- SVG 7: Tres peces en movimiento -->
+                            <div style="width:35px; margin-top:10px;">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="fill:var(--secondary);">
+                                    <path d="M80,30 L60,35 L80,40 Z M65,35 C65,25 40,20 25,35 C35,40 60,40 65,35 Z"/>
+                                    <path d="M90,55 L70,60 L90,65 Z M75,60 C75,50 50,45 35,60 C45,65 70,65 75,60 Z"/>
+                                    <path d="M70,80 L50,85 L70,90 Z M55,85 C55,75 30,70 15,85 C25,90 50,90 55,85 Z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p style="font-size: 0.85rem; text-align: center; margin-top:10px;">El alimento representa el 70% de costos. Desviaciones impactan ganancias.</p>
+            </div>
+        </article>
+
+        <!-- TARJETA 4: MANEJO DE ALIMENTACIÓN -->
+        <article class="card">
+            <div class="card-front">
+                <div class="card-icon">
+                    <!-- SVG 5: Reloj Ovalado con Check -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Borde ovalado con huecos simulados -->
+                        <path d="M50,15 C20,15 10,35 10,50 C10,65 20,85 50,85 C80,85 90,65 90,50 C90,40 85,25 75,20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Marcas horarias superior/inferior/izquierda/derecha -->
+                        <line x1="50" y1="15" x2="50" y2="25" fill="none" stroke="currentColor" stroke-width="6"/>
+                        <line x1="50" y1="85" x2="50" y2="75" fill="none" stroke="currentColor" stroke-width="6"/>
+                        <line x1="10" y1="50" x2="20" y2="50" fill="none" stroke="currentColor" stroke-width="6"/>
+                        <line x1="90" y1="50" x2="80" y2="50" fill="none" stroke="currentColor" stroke-width="6"/>
+                        <!-- Checkmark interno -->
+                        <path d="M35,50 L48,60 L75,35" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Frecuencia y Técnica</h2>
+                <p class="card-desc">Distribución equitativa para prevención de competencia.</p>
+            </div>
+            <div class="card-back">
+                <div class="stat-header">
+                    <div class="stat-value">10 - 12x</div>
+                    <p>Raciones / Día (Alevines)</p>
+                </div>
+                <div class="chart-container" style="flex-direction: column;">
+                    <div class="histogram">
+                        <div class="hist-bar" style="height: 30%;"></div>
+                        <div class="hist-bar" style="height: 50%;"></div>
+                        <div class="hist-bar" style="height: 75%;"></div>
+                        <div class="hist-bar" style="height: 90%;"></div>
+                        <div class="hist-bar" style="height: 100%;"></div>
+                        <div class="hist-bar" style="height: 85%;"></div>
+                        <div class="hist-bar" style="height: 60%;"></div>
+                        <div class="hist-bar" style="height: 40%;"></div>
+                    </div>
+                    <p style="margin-top: 15px; font-weight:bold; font-size: 0.9rem; color: var(--accent);">Técnica: Voleo uniforme</p>
+                </div>
+                <p style="font-size: 0.85rem; text-align: center;">Evita formación de grupos dominantes y desigualdad de tamaños en la cosecha.</p>
+            </div>
+        </article>
+
+        <!-- TARJETA 5: CICLO Y ALMACENAMIENTO -->
+        <article class="card">
+            <div class="card-front">
+                <div class="card-icon">
+                    <!-- SVG 10: Cactus (representando clima/almacenamiento seco) -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Suelo -->
+                        <line x1="20" y1="80" x2="80" y2="80" class="stroke-path" style="stroke-width:5; stroke-linecap:round;"/>
+                        <!-- Tronco principal -->
+                        <path d="M50,80 L50,25 C50,20 40,20 40,25 L40,80 Z" class="stroke-path" style="stroke-width:4"/>
+                        <!-- Brazo izquierdo -->
+                        <path d="M40,50 L30,50 C25,50 25,40 30,40 L35,40" class="stroke-path" style="stroke-width:4; fill:none;"/>
+                        <!-- Brazo derecho -->
+                        <path d="M50,60 L60,60 C65,60 65,35 60,35" class="stroke-path" style="stroke-width:4; fill:none;"/>
+                        <!-- Puntos/espinas -->
+                        <circle cx="45" cy="35" r="1.5" fill="currentColor"/>
+                        <circle cx="45" cy="65" r="1.5" fill="currentColor"/>
+                        <circle cx="30" cy="45" r="1.5" fill="currentColor"/>
+                        <circle cx="60" cy="45" r="1.5" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h2 class="card-title">Almacenamiento</h2>
+                <p class="card-desc">Prevención de micotoxinas y control del ciclo biológico.</p>
+            </div>
+            <div class="card-back">
+                <div class="stat-header">
+                    <div class="stat-value">S/. 10.60</div>
+                    <p>Costo Total Producción / kg</p>
+                </div>
+                <div class="chart-container">
+                    <div class="boxplot">
+                        <div class="box-line"></div>
+                        <div class="box-body">
+                            <div class="box-median"></div>
+                        </div>
+                        <div class="chart-icon-overlay" style="left: 5%; width: 30px;">
+                            <!-- SVG 6: Pizarra con Gráfico Lineal ascendente -->
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="10" y="20" width="80" height="50" class="stroke-path" style="stroke:#FFFFFF; stroke-width:5"/>
+                                <line x1="30" y1="70" x2="30" y2="85" class="stroke-path" style="stroke:#FFFFFF; stroke-width:5"/>
+                                <line x1="70" y1="70" x2="70" y2="85" class="stroke-path" style="stroke:#FFFFFF; stroke-width:5"/>
+                                <path d="M20,60 L40,40 L60,50 L80,25" class="stroke-path" style="stroke:#FFFFFF; stroke-width:4"/>
+                                <polygon points="75,25 80,25 80,30" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <p style="font-size: 0.85rem; text-align: center;">Ciclo de 18 meses. Vital usar <strong>parihuelas y ventilación</strong> para evitar hongos letales y pérdidas.</p>
+            </div>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>Fuente: <strong>Stanford STORM Research Lab</strong> (2026). "Optimal feeding strategies". | <strong>UTP</strong>. Manual de alimentación.</p>
+        <p>Diseñado por: <strong>[Julissa Mendoza Melgarejo]</strong></p>
+    </footer>
+
+    <!-- GESTIÓN DE ARCHIVOS EXTERNOS (Simulación NO bloqueante) -->
+    <script defer>
+        /**
+         * Lógica preparada para extraer datos desde un archivo JSON externo.
+         * Se utiliza 'defer' en la etiqueta script para no bloquear el DOM.
+         */
+        const cargarDatosEstadisticos = async () => {
+            try {
+                // Ruta estructurada: asume que hay un 'data/stats.json' en el proyecto
+                // const response = await fetch('./data/stats.json');
+                // const data = await response.json();
+                
+                console.log("Sistema interactivo cargado con éxito. Interfaz lista para revelar datos en hover.");
+            } catch (error) {
+                console.error("Error al cargar los datos externos:", error);
+            }
+        };
+
+        // Escucha el evento DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarDatosEstadisticos();
+
+            // Accesibilidad: Permitir ver la "cortina" al hacer tap en móviles
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // En móviles un click mantendrá el estado hover/active temporalmente
+                    this.classList.toggle('active-mobile');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
